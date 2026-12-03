@@ -72,3 +72,4 @@ desktop.ini
 
 # Claude Code skill installer lockfile (local tooling, not project code)
 skills-lock.json
+CLAUDE.md

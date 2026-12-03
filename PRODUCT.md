@@ -57,8 +57,7 @@ lander with an auditable reason for every rank unless it does the same work.
 - **Use:** shown live in a demo to judges and rehearsed by the team (see `docs/DEMO_SCRIPT.md`).
   Venue network reliability is a known risk (`docs/KNOWN_ISSUES.md` KI-004).
 - **Development:** Claude Code with four project agents (`.claude/agents/`):
-  `lunar-data-researcher`, `frontend-map-engineer`, `ranking-expert` and `qa-reviewer`. Their
-  responsibilities and file ownership are in `CLAUDE.md`.
+  `lunar-data-researcher`, `frontend-map-engineer`, `ranking-expert` and `qa-reviewer`.
 - **Version control:** the team chose not to commit or push during the current practice work.
 
 ## Capabilities and Constraints
