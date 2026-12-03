@@ -1,13 +1,32 @@
-# CLPS Lunar Mission Browser
+# StarReaction · CLPS Lander Advisor
 
-An interactive, map-style browser for lunar landing locations and NASA Commercial Lunar Payload
-Services (CLPS) landers. Built for the **NASA Space Apps Challenge 2026 — Amman (November 14–15, 2026)**.
+**Live app: <https://bassamalsabbagh.github.io/Starreaction/>**
 
-> **Status:** project foundation only. The starter page confirms the app runs; the lunar map,
-> lander selection, site comparison and mission data are not implemented yet.
-> See [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
+Pick a place and a date on the Moon, and see at once whether a mission gets sunlight for power and
+the Earth in view to talk home, how long until sunset and Earthset, and what changes if the plan
+slips. It focuses on the lunar south pole and NASA Commercial Lunar Payload Services (CLPS) landers.
 
-## Requirements
+Built by a team of four for the **NASA Space Apps Challenge 2026, Amman (November 14–15, 2026)**.
+Not affiliated with or endorsed by NASA.
+
+## What it does
+
+- **Plan** in four steps: Location (type coordinates, click the Moon or take a past landing),
+  Mission (its name and needs), Dates, and Results.
+- **Results** shows the hours with the Sun up, the Earth up and both, with a pass or fail for each
+  check, plus the horizon view, the best window, other dates and night survival.
+- **Compare** puts up to four past landings side by side for the same mission and dates, the
+  longest usable window first.
+- **Launch slipped?** lets you describe a delay in plain words and shows what it changes (optional
+  AI assistant; the Mission form does the same job by hand).
+- **Moon Power Lab** works out how big a battery a lander needs to survive the Moon night.
+
+Sun and Earth positions come from JPL Horizons and the terrain from NASA LOLA. Every fact is
+sourced in [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
+
+## Run it locally
+
+### Requirements
 
 - **Node.js** `^20.19.0` or `>=22.12.0` (required by Vite 8). Developed on Node 24.
 - **npm** 10+ (bundled with Node)
@@ -21,7 +40,7 @@ npm --version
 git --version
 ```
 
-## Install
+### Install
 
 From the project root:
 
@@ -32,7 +51,7 @@ npm install
 Use `npm ci` instead when you want an exact install from `package-lock.json` (for example in CI or
 after pulling lockfile changes).
 
-## Develop
+### Develop
 
 ```bash
 npm run dev
@@ -40,7 +59,7 @@ npm run dev
 
 Then open the URL Vite prints (by default <http://localhost:5173>). Edits reload automatically.
 
-## Test, lint and build
+### Test, lint and build
 
 | Command                | What it does                                                   |
 | ---------------------- | -------------------------------------------------------------- |
@@ -76,7 +95,6 @@ public/
 tests/
   unit/           Vitest unit tests
 docs/             Plan, data sources, lander rules, demo script, known issues
-.claude/agents/   Claude Code specialist subagents
 ```
 
 ## Tech stack
