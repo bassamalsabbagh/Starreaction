@@ -7,6 +7,7 @@ the Earth in view to talk home, how long until sunset and Earthset, and what cha
 slips. It focuses on the lunar south pole and NASA Commercial Lunar Payload Services (CLPS) landers.
 
 Built by a team of four for the **NASA Space Apps Challenge 2026, Amman (November 14–15, 2026)**.
+I led the software.
 Not affiliated with or endorsed by NASA.
 
 ## What it does
