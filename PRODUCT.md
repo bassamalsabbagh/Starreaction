@@ -9,139 +9,109 @@ web
 ## Users
 
 - **Hackathon judges** at NASA Space Apps Challenge 2026, Amman. They see the product in a demo
-  and need to understand the idea, where its data comes from and why sites rank as they do.
-- **The team itself** (4 people). They use the browser while building, rehearsing and presenting.
+  and need to understand the idea and where its data comes from.
+- **The team itself** (4 people). They use the app while building, rehearsing and presenting.
 - **Open:** whether there is any wider audience beyond the event (for example students, the public
   or mission planners). This is undecided and should not be assumed.
 
 ## Product Purpose
 
-The CLPS Lunar Mission Browser is an interactive, map-style browser of the Moon for NASA
-Commercial Lunar Payload Services (CLPS) missions. The intended experience is:
+StarReaction · CLPS Lander Advisor is a planning tool for Moon landing sites, focused on the lunar
+south pole and NASA Commercial Lunar Payload Services (CLPS) landers. For one place and one set of
+dates it answers:
 
-- explore lunar landing locations;
-- select a CLPS lander;
-- get candidate sites ranked for that lander, with time windows;
-- see **the reasoning behind each ranking** and each window, factor by factor;
-- compare candidate sites;
-- review documented mission risks and outcomes, such as Intuitive Machines IM-1 and IM-2.
+- does the mission get sunlight for power;
+- is the Earth in view to talk home;
+- how long both last, and when the best window is;
+- what changes if the launch slips.
 
-**Project status:** this is a **practice / testing project**. It exists to rehearse the workflow
-and test Claude Code and its plugins. It is not the team's competition build. The vision above is
-the direction, not a commitment to build every feature.
-
-Success for the practice: a runnable app that demonstrates the workflow honestly, with no invented
-data.
+**Project status:** built by a team of four for the NASA Space Apps Challenge 2026, Amman
+(November 14–15, 2026). The live app is at <https://bassamalsabbagh.github.io/Starreaction/>.
 
 ## Positioning
 
-**A lander-centric advisor.** The user picks a CLPS lander first, then gets candidate landing
-sites ranked for that lander, with time windows. Every score is explained factor by factor.
+**Checks, not scores.** A place passes or fails each of the mission's needs (the Sun up, the Earth
+up, both together), and places are compared in real units such as the usable window in days. There
+are no weighted scores.
 
-- **The lander is the starting point,** not the map. Sites and time windows are evaluated against
-  that lander's documented constraints, not shown as a generic catalogue of places.
-- **Explained scores:** each ranking shows every factor's value, weight and contribution, so the
-  user sees why a site and window ranked where they did.
-- **Sourced and transparent (kept as a principle; see Product Principles):** lander constraints,
-  site data and window inputs come from cited sources in `docs/DATA_SOURCES.md`. Every input is
-  labelled **Verified**, **Assumption** or **Illustrative**. The criteria and weights are
-  documented in `docs/LANDER_RULES.md` before they are coded.
-
-A general lunar map can show the same places. It cannot truthfully claim to advise a specific
-lander with an auditable reason for every rank unless it does the same work.
+- **The mission's needs are the user's own,** set in the Mission step.
+- **Sourced and transparent:** every mission fact, coordinate and lander constraint has a cited
+  source in `docs/DATA_SOURCES.md`. Checks and measures are documented in
+  `docs/LANDER_RULES.md` before they are coded.
 
 ## Operating Context
 
-- **Event:** NASA Space Apps Challenge 2026, Amman, November 14–15, 2026. Milestones are in
-  `docs/PROJECT_PLAN.md`.
+- **Event:** NASA Space Apps Challenge 2026, Amman, November 14–15, 2026.
 - **Use:** shown live in a demo to judges and rehearsed by the team (see `docs/DEMO_SCRIPT.md`).
-  Venue network reliability is a known risk (`docs/KNOWN_ISSUES.md` KI-004).
 - **Development:** Claude Code with four project agents (`.claude/agents/`):
   `lunar-data-researcher`, `frontend-map-engineer`, `ranking-expert` and `qa-reviewer`.
-- **Version control:** the team chose not to commit or push during the current practice work.
 
 ## Capabilities and Constraints
 
-**Built so far:**
+**Built** (see `README.md`, "What it does"):
 
-- A responsive workspace shell: a top bar, an exploration sidebar, a viewport placeholder and a
-  location-details panel. Every control is disabled and labelled as not yet available.
-- Pure lunar-coordinate helpers with unit tests: validate, normalise longitude, parse typed
-  coordinates and format them.
+- **Plan** in four steps: Location, Mission, Dates and Results.
+- **Results:** the hours with the Sun up, the Earth up and both, a pass or fail for each check,
+  the horizon view, the best window, other dates and night survival.
+- **Compare:** up to four past landings side by side for the same mission and dates.
+- **Launch slipped?** An optional assistant reads a delay described in plain words; the Mission
+  form does the same job by hand.
+- **Moon Power Lab:** how big a battery a lander needs to survive the Moon night.
 
-**Not built:** the interactive map viewport, coordinate search, lander selection, site comparison,
-ranking logic, time windows and mission detail views.
+**Not built:** the slope check. Results assume a smooth Moon, so crater rims and hills do not
+block the Sun or the Earth yet (`docs/KNOWN_ISSUES.md` KI-014). The visibility map layers are
+previews.
 
 **Technical constraints:**
 
 - A static front end: Vite, React, TypeScript and CesiumJS (Moon ellipsoid, no Cesium ion).
-- No backend, database, authentication, paid APIs, global state library or 3D engine without
-  explicit team approval.
-- No new runtime dependencies without approval.
+- No backend, database, authentication or paid APIs. The one exception is a single Vercel server
+  function, `api/slip.ts`, for the optional "Launch slipped?" assistant (decision log in
+  `docs/LANDER_RULES.md`). The app works fully without it.
+- Offline Python scripts in `scripts/data/` prepare the terrain data. They never ship to the
+  browser.
 
 **Map constraints:**
 
 - **Never use Earth basemaps for the Moon.**
-- **Map mode:** one top-down 3D view on Cesium's Moon ellipsoid; the camera is held straight down,
-  so it zooms continuously from the whole Moon to a flat-looking close-up.
-- **No Earth-based measurement:** no scale bar and no distances yet; any lunar distance must come
-  from a tested helper on the 1737.4 km sphere (`docs/KNOWN_ISSUES.md` KI-007).
-- **No basemap is adopted.** Moon Trek LRO WAC tiles stream as a labelled preview (KI-010);
-  candidates are in `docs/DATA_SOURCES.md`, marked "candidate — not adopted".
-
-**Coordinate convention (provisional):** selenographic latitude −90° to +90° and longitude −180°
-to +180°, east-positive, in decimal degrees. It must be confirmed against the eventual data sources
-(KI-006). Longitudes from 0–360° sources are never converted silently.
+- **Coordinates:** latitude north-positive and longitude east-positive, in degrees
+  (`data/sites.json`).
 
 **Terminology:**
 
 - **CLPS:** Commercial Lunar Payload Services.
 - **Selenographic coordinates:** lunar latitude and longitude.
-- **Verified / Assumption / Illustrative:** the labels for ranking inputs.
-- **Candidate — not adopted:** a source that has been researched but is not in use.
 
-**Open decisions:** the basemap source, the data format, the ranking methodology, and the
-competition rules on pre-event work and AI-tool use. These are listed in `docs/PROJECT_PLAN.md`.
-
-**Time windows are also undecided:**
-
-- what a window means (for example lighting or Earth visibility);
-- which sourced data or method defines it;
-- its time range.
-
-Windows must not be shown until the method and its sources are documented.
+**Open:** the competition rules on pre-event work and AI-tool use (`docs/KNOWN_ISSUES.md`
+KI-005).
 
 ## Brand Commitments
 
-- **Name:** "CLPS Lunar Mission Browser".
+- **Name:** "StarReaction · CLPS Lander Advisor".
 - **Voice:** scientific and precise, and never overstating certainty. UI copy labels estimates,
   approximations, placeholders and team assumptions as such.
 - **No NASA endorsement:** the product must not claim or imply NASA endorsement or scientific
   validation.
-- **Design direction stated by the user:** a scientific workspace with a dark, technical, cinematic
-  theme. The main focus is exploring the Moon and its terrain. It should have a distinctive identity
-  rather than copying Google Maps. This is recorded as given and not expanded here.
+- **Design:** see `DESIGN.md`.
 
 ## Evidence on Hand
 
-**Mission data:** none. There is no sourced mission, site, lander or terrain data yet.
+- **Sun and Earth positions:** JPL Horizons at the four landing sites and the app's own engine
+  elsewhere, checked against each other (`docs/HORIZONS_CHECK.md`).
+- **Terrain:** NASA LOLA elevation data (`docs/ELEVATION_DATA.md`).
+- **Past landings:** IM-1 Odysseus, IM-2 Athena, Blue Ghost Mission 1 and Chandrayaan-3 Vikram,
+  each with its sources (`data/sites.json`).
+- Every source is listed in `docs/DATA_SOURCES.md`.
 
-- IM-1, IM-2 and every other mission are named as examples only. Their facts must be researched
-  and cited before they appear anywhere.
-- No real or fictional site markers exist, and none may be added without a decision.
-
-**Map sources:** `docs/DATA_SOURCES.md` lists 16 researched sources (SRC-001 to SRC-016),
-accessed 2026-10-24. They cover candidate lunar basemaps and the coordinate convention. **All are
-marked "candidate — not adopted".** Trek tile licensing, attribution and CORS are unresolved.
-
-**Not available, so do not fabricate:** testimonials, users, usage metrics, endorsements, awards,
-press and deployment claims.
+**Not available, so do not fabricate:** testimonials, users, usage metrics, endorsements, awards
+and press.
 
 ## Product Principles
 
 1. **Sourced and transparent.** No source, no data. If a value cannot be cited, it is marked
-   Unknown or left out; it is never guessed. Every score shows where its inputs came from.
-2. **Show the reasoning.** Every ranking explains itself factor by factor, so judges can audit it.
+   Unknown or left out; it is never guessed.
+2. **Show the reasoning.** Every pass or fail comes with the hours behind it, so judges can audit
+   it.
 3. **Label certainty honestly.** Placeholder, provisional, assumption and illustrative states are
    visible in the UI, not hidden in the docs.
 4. **Moon-native, not Earth-borrowed.** No Earth tiles and no Earth distances. Projection and
