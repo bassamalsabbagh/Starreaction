@@ -2,6 +2,8 @@
 
 **Live app: <https://bassamalsabbagh.github.io/Starreaction/>**
 
+![The Results step for the IM-2 Athena landing site: Sun up, Earth in view and both together for 15.0 days, each a pass, with other recommended dates, beside a top-down map of the lunar south pole.](docs/images/results-im2.png)
+
 Pick a place and a date on the Moon, and see at once whether a mission gets sunlight for power and
 the Earth in view to talk home, how long until sunset and Earthset, and what changes if the plan
 slips. It focuses on the lunar south pole and NASA Commercial Lunar Payload Services (CLPS) landers.
