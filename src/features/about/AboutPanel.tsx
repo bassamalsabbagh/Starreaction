@@ -175,7 +175,7 @@ export function AboutPanel({
               <ul className={styles.guide}>
                 <li>
                   <strong>Plan</strong> on the left walks through four steps: 1 Location (type
-                  coordinates, click the Moon or take a past landing), 2 Mission (its name and
+                  coordinates, click the Moon or take a past landing), 2 Lander (its name and
                   needs), 3 Dates, and 4 Results. Back keeps what you entered.
                 </li>
                 <li>
@@ -201,7 +201,7 @@ export function AboutPanel({
                 </li>
                 {slipAssistant ? (
                   <li>
-                    <strong>Launch slipped?</strong> In the Mission view, describe the change in a
+                    <strong>Launch slipped?</strong> In the Lander step, describe the change in a
                     sentence. An AI only reads it into the settings; the app checks every number
                     against your text, works out the dates and shows what it read before anything
                     changes. The mission form does the same by hand.
@@ -231,9 +231,17 @@ export function AboutPanel({
                 <dt>Project</dt>
                 <dd>CLPS Lunar Mission Browser</dd>
                 <dt>Code</dt>
-                <dd className={styles.placeholder}>GitHub link to come</dd>
+                <dd>
+                  <a
+                    href="https://github.com/bassamalsabbagh/Starreaction"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    GitHub
+                  </a>
+                </dd>
                 <dt>Team</dt>
-                <dd className={styles.placeholder}>[Team bio - to fill in]</dd>
+                <dd>StarReaction, a team of four</dd>
               </dl>
               <p className={styles.note}>{nonEndorsement}</p>
             </div>
