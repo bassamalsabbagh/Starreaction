@@ -15,7 +15,7 @@ Not affiliated with or endorsed by NASA.
 ## What it does
 
 - **Plan** in four steps: Location (type coordinates, click the Moon or take a past landing),
-  Mission (its name and needs), Dates, and Results.
+  Lander (the mission's name and needs), Dates, and Results.
 - **Results** shows the hours with the Sun up, the Earth up and both, with a pass or fail for each
   check, plus the horizon view, the best window, other dates and night survival.
 - **Compare** puts up to four past landings side by side for the same mission and dates, the
@@ -24,8 +24,8 @@ Not affiliated with or endorsed by NASA.
   AI assistant; the Mission form does the same job by hand).
 - **Moon Power Lab** works out how big a battery a lander needs to survive the Moon night.
 
-Sun and Earth positions come from JPL Horizons and the terrain from NASA LOLA. Every fact is
-sourced in [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md).
+Sun and Earth positions come from JPL Horizons and the terrain from NASA LOLA. Sources are
+listed in [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md), which also marks the few that are still incomplete.
 
 ## Run it locally
 
@@ -107,8 +107,9 @@ ESLint · Prettier · Vitest. No backend, database or paid APIs.
 
 ## Data integrity
 
-Every mission fact, coordinate and lander constraint must have a cited source recorded in
-[docs/DATA_SOURCES.md](docs/DATA_SOURCES.md). Unsourced data is not added to the app.
+Mission facts, coordinates and lander constraints cite a source recorded in
+[docs/DATA_SOURCES.md](docs/DATA_SOURCES.md). Entries still missing a detail, such as the exact product
+behind a map layer, are marked TODO there.
 
 ## South-pole elevation data
 
